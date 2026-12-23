@@ -16,7 +16,7 @@ locCteSmootherC(x, y, xeval, bw, kernel, weig = rep(1, length(y)))
 locLinSmootherC(x, y, xeval, bw, kernel, weig = rep(1, length(y)))
 locCuadSmootherC(x, y, xeval, bw, kernel, weig = rep(1, length(y)))
 locPolSmootherC(x, y, xeval, bw, deg, kernel, DET = FALSE,
-	weig = rep(1, length(y)))
+	weig = rep(1, length(y)), solver = "legacy", aggregation = "none")
 looLocPolSmootherC(x, y, bw, deg, kernel, weig = rep(1, length(y)),
         DET = FALSE)
 }
@@ -29,6 +29,9 @@ looLocPolSmootherC(x, y, bw, deg, kernel, weig = rep(1, length(y)),
 	\item{weig}{ Vector of weights for observations. }
 	\item{deg}{ Local polynomial estimation degree (\eqn{p}). }
 	\item{DET}{ Boolean to ask for the computation of the determinant if the matrix \eqn{X^TWX}. }
+	\item{solver}{ For \code{locPolSmootherC}, \code{"legacy"} (default) or \code{"centered"}. }
+	\item{aggregation}{ For \code{locPolSmootherC}, \code{"none"} (default) or
+	\code{"exact"}, grouping by exact exposure for the fit. }
 }
 \details{
 	All these function perform the estimation of the regression function
@@ -36,6 +39,17 @@ for different degrees. While \code{locCteSmootherC}, \code{locLinSmootherC},
 and \code{locCuadSmootherC} uses direct computations for the degrees 0,1
 and 2 respectively, \code{locPolSmootherC} implements a general method for any degree.
 	Particularly useful can be \code{looLocPolSmootherC}(Leave one out) which computes the local polynomial estimator for any degree as \code{locPolSmootherC} does, but estimating \eqn{m(x_i)} without using \eqn{i}--th observation on the computation.
+The opt-in \code{locPolSmootherC} modes require degree one and \code{gaussK}.
+The centered solver uses weighted centered moments and returns slopes on the
+original exposure scale. The determinant is computed from centered moments.
+An \code{llkr_diagnostics} attribute gives fit and determinant statuses:
+0 success, 1 no positive training weight, 2 all numerical kernel weights zero,
+3 zero computed weighted exposure variance, 4 non-finite calculation or
+unrepresentable determinant. For the legacy solver these status vectors
+are unavailable. Exact grouping does not itself validate other variance,
+density or confidence-interval calculations. The ten-argument legacy
+leave-one-out wrapper now assigns a distinct fold to each observation;
+previous versions had an unsafe registered-argument mismatch.
 }
 \value{
 	A data frame whose components gives the evaluation points, the estimator

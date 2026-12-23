@@ -1,0 +1,14 @@
+"case","mode","status","expected_status","intercept","slope","reference_intercept","reference_slope","max_abs","max_rel","pass"
+"well_conditioned_linear","direct",0,0,2.3,3,2.3,3,0,0,TRUE
+"no_positive_weight","direct",1,1,NA,NA,NA,NA,NA,NA,TRUE
+"exact_singularity","direct",3,3,NA,NA,NA,NA,NA,NA,TRUE
+"nonfinite_coefficients","direct",4,4,NA,NA,NA,NA,NA,NA,TRUE
+"extreme_exposure_and_zero_weight","direct",0,0,2,3e-135,2,3e-135,0,0,TRUE
+"well_conditioned_linear","log_scaled",0,0,2.3,3,2.3,3,0,0,TRUE
+"no_positive_weight","log_scaled",1,1,NA,NA,NA,NA,NA,NA,TRUE
+"exact_singularity","log_scaled",3,3,NA,NA,NA,NA,NA,NA,TRUE
+"nonfinite_coefficients","log_scaled",4,4,NA,NA,NA,NA,NA,NA,TRUE
+"extreme_exposure_and_zero_weight","log_scaled",0,0,2,3e-135,2,3e-135,0,0,TRUE
+"gaussian_all_weights_underflow","direct",2,2,NA,NA,NA,NA,NA,NA,TRUE
+"gaussian_all_weights_underflow","log_scaled",0,0,1.99999999997229,3.00000000000071,1.99999999997229,3.00000000000071,0,0,TRUE
+"fold_exclusion_exact_linear","direct",0,0,NA,NA,NA,NA,4.44089209850063e-16,1.48029736616688e-16,TRUE

@@ -14,11 +14,14 @@ extern void locLinSmoother(void *, void *, void *, void *, void *, void *, void 
 extern void locLinWeights(void *, void *, void *, void *, void *, void *, void *, void *, void *);
 extern void locPolSmoother(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
 extern void locWeightsEvalxx(void *, void *, void *, void *, void *);
-extern void looLocPolSmoother(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
+extern void looLocPolSmoother(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
+extern void looLocPolSmootherLegacy(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
 extern void parzenRossen(void *, void *, void *, void *, void *, void *, void *, void *);
 extern void regCVBwEvalB(void *, void *, void *, void *, void *, void *, void *, void *);
 extern void simpleSmoother(void *, void *, void *, void *, void *, void *, void *, void *, void *);
 extern void simpleSqSmoother(void *, void *, void *, void *, void *, void *, void *, void *);
+extern void llkr_centered_cv(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
+extern void llkr_centered_final(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
 
 static const R_CMethodDef CEntries[] = {
     {"denCVBwEval",       (DL_FUNC) &denCVBwEval,        6},
@@ -29,11 +32,14 @@ static const R_CMethodDef CEntries[] = {
     {"locLinWeights",     (DL_FUNC) &locLinWeights,      9},
     {"locPolSmoother",    (DL_FUNC) &locPolSmoother,    12},
     {"locWeightsEvalxx",  (DL_FUNC) &locWeightsEvalxx,   5},
-    {"looLocPolSmoother", (DL_FUNC) &looLocPolSmoother, 10},
+    {"looLocPolSmoother", (DL_FUNC) &looLocPolSmootherLegacy, 10},
+    {"looLocPolSmootherFolds", (DL_FUNC) &looLocPolSmoother, 11},
     {"parzenRossen",      (DL_FUNC) &parzenRossen,       8},
     {"regCVBwEvalB",      (DL_FUNC) &regCVBwEvalB,       9},
     {"simpleSmoother",    (DL_FUNC) &simpleSmoother,     9},
     {"simpleSqSmoother",  (DL_FUNC) &simpleSqSmoother,   8},
+    {"llkr_centered_cv",  (DL_FUNC) &llkr_centered_cv,  10},
+    {"llkr_centered_final", (DL_FUNC) &llkr_centered_final, 12},
     {NULL, NULL, 0}
 };
 

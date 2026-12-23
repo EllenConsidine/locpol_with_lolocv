@@ -597,7 +597,8 @@ locCuadSmootherC <- function(x,y,xeval,bw,kernel,weig = rep(1,length(y)))
 }
 
 locPolSmootherC <- function(x,y,xeval,bw,deg,kernel,DET=FALSE,
-												weig=rep(1,length(y)))
+												weig=rep(1,length(y)),
+                                solver="legacy", aggregation="none")
 ##OK
 #
 # 	x, y = x and y vectors.
@@ -612,6 +613,9 @@ locPolSmootherC <- function(x,y,xeval,bw,deg,kernel,DET=FALSE,
 {
 	stopifnot(length(x)==length(y), length(y)==length(weig), bw > 0,
 				length(xeval)< .maxEvalPts,0<=deg && deg<10)
+	.llkr_check_options(solver, aggregation, deg, kernel)
+	if (solver != "legacy" || aggregation != "none")
+		return(.llkr_final_fit(x, y, xeval, bw, weig, solver, aggregation, DET))
 	Ktype <- selKernel(kernel)
 	res <- .C("locPolSmoother",
 		as.double(xeval), as.integer(length(xeval)),
@@ -704,7 +708,8 @@ denCVBwSelC <- function(x,kernel=gaussK,weig=rep(1,length(x)),
 }
 
 regCVBwSelC <- function(x,y,loc,deg,kernel=gaussK,weig=rep(1,length(y)),
-							interval=.lokestOptInt)
+							interval=.lokestOptInt, solver="legacy", aggregation="none",
+                            diagnostics=FALSE)
 ##OK
 #
 # 	dat = an x-data frame.
@@ -715,6 +720,12 @@ regCVBwSelC <- function(x,y,loc,deg,kernel=gaussK,weig=rep(1,length(y)),
 #	regression function estimator...
 {
 	stopifnot(length(x)==length(y), length(y)==length(weig), 0<=deg && deg<10 )
+	.llkr_check_options(solver, aggregation, deg, kernel)
+	if (!is.logical(diagnostics) || length(diagnostics) != 1L || is.na(diagnostics))
+		stop("diagnostics must be TRUE or FALSE.")
+	if (solver != "legacy" || aggregation != "none" || diagnostics)
+		return(.llkr_select_bw(x, y, loc, deg, kernel, weig, interval,
+		                       solver, aggregation, diagnostics))
 	Ktype <- selKernel(kernel)
 	cvFunc <-	function(h) .C("regCVBwEvalB",as.double(h),
      	as.double(x), as.double(y), as.double(weig),

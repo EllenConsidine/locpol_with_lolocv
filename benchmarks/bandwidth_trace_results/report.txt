@@ -1,0 +1,41 @@
+LLKR bandwidth search trace: synthetic data only
+R: R version 4.5.3 (2026-03-11 ucrt)
+Source MD5: 003304acdd914aee319cc7dfcfd1efc7
+Search interval: 5e-04, 1.5
+optimise default tolerance: 0.0001220703125
+Gaussian kernel; degree 1; positive unequal weights; five location-grouped folds.
+Each synthetic location has four observations; no confidential data accessed.
+Seed = 20261222 + n; one dataset per size; same noise and folds across shapes.
+The current C source is compiled in an R temporary directory.
+No production code, statistical defaults, or bandwidth selection policy changed.
+
+Each row of evaluations.csv is an actual CV call made by optimise().
+The factor-two region is defined retrospectively around the selected bandwidth.
+Counts outside it are descriptive, NOT measured avoidable calls or speedups.
+A usable pilot would need to find an adequate interval without knowing the answer.
+No pilot rule, narrower interval, or alternative optimizer was tested.
+Linear signals are included to expose cases favoring the upper interval boundary.
+Scores along a single search path do not establish global optimality.
+Single-run timings on a shared machine are indicative, not a speed benchmark.
+
+         scenario    n       shape folds selected_bandwidth     cv_score
+       smooth_500  500      smooth     5       0.0465001485 0.0693220155
+  oscillatory_500  500 oscillatory     5       0.0156288639 0.0725128909
+       linear_500  500      linear     5       1.4999302632 0.0660626043
+      smooth_2000 2000      smooth     5       0.0273963009 0.0635111977
+ oscillatory_2000 2000 oscillatory     5       0.0115186661 0.0642815897
+      linear_2000 2000      linear     5       1.4999551295 0.0629794763
+ evaluations first_evaluation_within_factor_two preceding_evaluations
+          13                                  6                     5
+          15                                  9                     8
+          22                                  2                     1
+          16                                  7                     6
+          15                                  9                     8
+          23                                  2                     1
+ evaluations_outside_factor_two search_elapsed_seconds cv_elapsed_seconds
+                              5                   0.15               0.15
+                              8                   0.21               0.19
+                              1                   0.39               0.37
+                              6                   3.34               3.32
+                              8                   3.08               3.08
+                              1                   6.12               6.10

@@ -1,0 +1,12 @@
+"characteristic","reference_windows","current","differs"
+"double_bytes",8,8,FALSE
+"double_mantissa_bits",53,53,FALSE
+"double_min_exp",-1021,-1021,FALSE
+"double_max_exp",1024,1024,FALSE
+"long_double_bytes",16,16,FALSE
+"long_double_mantissa_bits",64,64,FALSE
+"long_double_min_exp",-16381,-16381,FALSE
+"long_double_max_exp",16384,16384,FALSE
+"double_has_subnormal",1,1,FALSE
+"long_double_has_subnormal",1,1,FALSE
+"radix",2,2,FALSE

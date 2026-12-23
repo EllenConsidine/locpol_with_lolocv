@@ -1,0 +1,7 @@
+"case","mode","status","intercept","slope","mpfr_intercept","mpfr_slope","mpfr_precision_pass","solver_agrees_mpfr"
+"extreme_weight_ratios","direct",0,1,2,1,2,TRUE,TRUE
+"extreme_weight_ratios","log_scaled",3,NA,NA,1,2,TRUE,FALSE
+"partial_kernel_underflow","direct",3,NA,NA,1,2,TRUE,FALSE
+"partial_kernel_underflow","log_scaled",0,1,2,1,2,TRUE,TRUE
+"exact_singular","direct",3,NA,NA,NA,NA,TRUE,TRUE
+"exact_singular","log_scaled",3,NA,NA,NA,NA,TRUE,TRUE
